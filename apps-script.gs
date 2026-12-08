@@ -33,8 +33,11 @@ function doPost(e) {
       const i = ids.findIndex(r => r[0] === String(v.guestId));
       if (i >= 0) target = i + 2;
     }
-    if (target) sheet.getRange(target, 1, 1, row.length).setValues([row]);
-    else sheet.appendRow(row);
+    if (!target) target = sheet.getLastRow() + 1;
+    // เก็บเบอร์โทรและ guestId เป็นข้อความ เพื่อไม่ให้เลข 0 ข้างหน้าหายไป
+    sheet.getRange(target, 7).setNumberFormat('@');
+    sheet.getRange(target, 9).setNumberFormat('@');
+    sheet.getRange(target, 1, 1, row.length).setValues([row]);
     return json({ ok: true });
   } catch (err) {
     return json({ ok: false });
