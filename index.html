@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>การ์ดเชิญงานแต่งงาน</title>
+<meta name="description" content="ขอเรียนเชิญร่วมงานมงคลสมรส กำหนดการ สถานที่ และตอบรับการเข้าร่วมงาน">
+<meta property="og:title" content="ขอเรียนเชิญร่วมงานมงคลสมรส">
+<meta property="og:description" content="กำหนดการ สถานที่ และตอบรับการเข้าร่วมงาน">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Noto+Sans+Thai:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, formal, warm; few hues, lots of air.
+   IDEA: a Thai phuang malai (jasmine garland) hung across a rose-silk invitation card.
+   PICTURE: a drawn jasmine garland with rose beads and a marigold tassel framing the couple's names.
+   COLOUR and TYPE: deep rose silk, jasmine white, marigold accent; Charmonman for names and titles, Noto Sans Thai for text.
+   LAYOUT: full-bleed rose hero with names and countdown, then calm single-column bands: schedule, venue, dress, photos, RSVP, host list. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#170a10);--ink:light-dark(#2a1219,#f6ece8);--mute:light-dark(#7a5b63,#c9aeb5);
+--rose:light-dark(#7d1834,#4a0f22);--rose2:light-dark(#9c2a49,#6a1a33);--gold:#e9a019;--jas:#fffdf6;
+--line:light-dark(#ecdfe2,#3a2028);--card:light-dark(#fbf5f6,#211017);--field:light-dark(#fff,#1c0d13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2{font-family:Charmonman,"Noto Sans Thai",serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,5vw,44px);color:var(--rose2);text-align:center;margin-bottom:.6em}
+:root[data-theme=dark] h2{color:#f0b9c6}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#f0b9c6}}
+.sample{font-size:13px;color:var(--mute);text-align:center;margin:0 0 18px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:6px 12px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:99px;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--card)}
+@media(max-width:900px){nav{position:static}}
+/* hero */
+.hero{background:radial-gradient(120% 80% at 50% 0%,var(--rose2),var(--rose) 60%);color:var(--jas);text-align:center;padding:0 max(5vw,16px) clamp(40px,7vw,84px);position:relative}
+.fig{position:relative;height:clamp(170px,30vw,260px);max-width:1000px;margin:0 auto}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kicker{font-size:16px;letter-spacing:.02em;opacity:.9;margin:0 0 6px}
+.hero h1{font-size:clamp(52px,11vw,104px);color:var(--jas)}
+.hero h1 .amp{color:var(--gold);font-size:.7em;display:inline-block;margin:0 .15em}
+.date{font-size:clamp(19px,2.6vw,24px);margin:14px 0 4px;font-weight:500}
+.place{opacity:.88;margin:0}
+.count{display:flex;justify-content:center;gap:clamp(10px,3vw,28px);margin:28px 0 30px;flex-wrap:wrap}
+.count div{min-width:70px}.count b{display:block;font-size:clamp(30px,5vw,42px);line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.count span{font-size:14px;opacity:.85}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 26px;border-radius:99px;border:0;font:600 16.5px "Noto Sans Thai",sans-serif;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);color:#2a1219}
+.btn.rose{background:var(--rose2);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn:disabled{opacity:.6;cursor:wait}
+.invite{max-width:600px;margin:0 auto;text-align:center;font-size:18px}
+.parents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px;font-size:15.5px;color:var(--mute)}
+/* schedule */
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.sched time{font-size:30px;font-weight:600;color:var(--rose2);line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+:root[data-theme=dark] .sched time{color:#f0b9c6}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sched time{color:#f0b9c6}}
+.sched b{display:block;font-size:18px}.sched span{color:var(--mute);font-size:15px}
+.day{font-weight:600;margin:26px 0 0;color:var(--mute);font-size:15px}
+/* venue */
+.venue{background:var(--card);border-radius:20px;padding:clamp(20px,4vw,34px);display:grid;gap:10px;text-align:center}
+.venue strong{font-size:22px}
+.venue .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+/* dress */
+.sw{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.sw i{width:58px;height:58px;border-radius:50%;box-shadow:inset 0 -6px 10px rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.12)}
+.center{text-align:center}
+.note{display:inline-block;margin-top:6px;padding:6px 16px;border-radius:99px;background:var(--card);font-size:15px}
+.map{border-radius:16px;overflow:hidden;aspect-ratio:4/3;max-height:420px;width:100%;margin-top:8px;border:1px solid var(--line)}
+.map iframe{width:100%;height:100%;border:0;display:block}
+.perk{display:grid;gap:2px;border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;margin-top:10px;background:var(--bg)}
+.tel{color:inherit}
+.looks{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:22px 0}
+.looks figure{margin:0;width:104px;padding:14px 8px 10px;background:var(--bg);border-radius:18px;display:grid;justify-items:center;gap:6px;font-size:14px}
+.looks svg{width:64px;height:96px;filter:drop-shadow(0 3px 4px rgba(0,0,0,.15))}
+@media(min-width:601px){.map{aspect-ratio:16/9}}
+/* photos */
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal figure{flex:0 0 min(78%,320px);margin:0;scroll-snap-align:center;aspect-ratio:4/5;border-radius:18px;display:grid;place-items:center;text-align:center;padding:16px;color:var(--mute);font-size:14px;background:var(--card);border:1.5px dashed var(--line)}
+.gal svg{width:56px;height:56px;opacity:.6}
+.galnav{display:flex;gap:10px;justify-content:center;margin-top:10px}
+/* rsvp */
+.rsvp{background:var(--card)}
+form{display:grid;gap:18px;max-width:560px;margin:0 auto}
+label{display:grid;gap:6px;font-weight:500}
+input,select,textarea{font:16px "Noto Sans Thai",sans-serif;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--field);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:96px;resize:vertical}
+.opt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt label{display:flex;align-items:center;gap:10px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--field);cursor:pointer;font-weight:500;min-height:52px}
+.opt input{width:20px;height:20px;min-height:0;accent-color:var(--rose2)}
+.opt label:has(input:checked){border-color:var(--rose2);box-shadow:0 0 0 1px var(--rose2)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500;margin-bottom:6px;padding:0}
+.req{color:var(--rose2)}
+.msg{border-radius:14px;padding:14px 16px;background:var(--bg);border:1px solid var(--line);font-size:15.5px}
+.msg.ok{border-color:#3f8f5f}
+.hide{display:none!important}
+pre{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;font:14px/1.6 "Noto Sans Thai",sans-serif;margin:8px 0}
+/* host */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:18px}
+.stats div{background:var(--card);border-radius:14px;padding:14px;text-align:center}
+.stats b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.stats span{font-size:13.5px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+td.n{text-align:end;font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.tools input{flex:1 1 220px}
+footer{background:var(--rose);color:var(--jas);text-align:center;padding:40px 16px}
+footer p{margin:0}footer .h{font-family:Charmonman,serif;font-size:34px}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.sched li{grid-template-columns:84px minmax(0,1fr);gap:12px}.sched time{font-size:24px}.opt{grid-template-columns:minmax(0,1fr)}.parents{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){#garland{transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}@keyframes sway{from{transform:rotate(-.6deg)}to{transform:rotate(.6deg)}}}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+
+<header class="hero" id="top">
+  <div class="fig"><svg id="garland" viewBox="0 0 1000 260" preserveAspectRatio="xMidYMin meet" aria-hidden="true"></svg></div>
+  <p class="kicker">ขอเรียนเชิญร่วมเป็นเกียรติในงานมงคลสมรส</p>
+  <h1 id="names">เบนซ์ <span class="amp">&amp;</span> มายด์</h1>
+  <p class="date" id="dateText">วันอาทิตย์ที่ 14 มีนาคม 2570</p>
+  <p class="place" id="placeShort">ณ สุโขทัย เทรเชอร์ รีสอร์ต แอนด์ สปา จังหวัดสุโขทัย</p>
+  <div class="count" id="count" aria-live="off">
+    <div><b id="cd">–</b><span>วัน</span></div><div><b id="ch">–</b><span>ชั่วโมง</span></div><div><b id="cm">–</b><span>นาที</span></div><div><b id="cs">–</b><span>วินาที</span></div>
+  </div>
+  <a class="btn gold" href="#rsvp">ตอบรับการเข้าร่วมงาน</a>
+</header>
+
+<nav aria-label="ส่วนต่าง ๆ ของหน้า"><div class="scroll">
+  <a href="#invite">การ์ดเชิญ</a><a href="#schedule">กำหนดการ</a><a href="#venue">สถานที่</a><a href="#dress">การแต่งกาย</a><a href="#photos">รูปภาพ</a><a href="#rsvp">ตอบรับ</a>
+</div></nav>
+
+<section class="band" id="invite"><div class="wrap">
+  <p class="sample">กำหนดการ รูปภาพ และวันตอบรับยังเป็นข้อมูลตัวอย่าง</p>
+  <div class="invite">
+    <p>ด้วยความยินดียิ่ง ขอเรียนเชิญท่านร่วมเป็นสักขีพยานและแสดงความยินดีในพิธีมงคลสมรสของ<br><strong id="namesFull">เบนซ์ และ มายด์</strong></p>
+    <p>วันอาทิตย์ที่ 14 มีนาคม 2570 ตั้งแต่เช้าตรู่ถึงช่วงบ่าย<br>ณ สุโขทัย เทรเชอร์ รีสอร์ต แอนด์ สปา</p>
+    <p class="note">งานนี้ไม่มีเครื่องดื่มแอลกอฮอล์</p>
+  </div>
+</div></section>
+
+<section class="band" id="schedule" style="background:var(--card)"><div class="wrap">
+  <h2>กำหนดการ</h2>
+  <ol class="sched">
+    <li><time>06:30</time><div><b>ลงทะเบียน</b><span>รับของที่ระลึกและถ่ายภาพที่ซุ้มหน้างาน</span></div></li>
+    <li><time>07:09</time><div><b>พิธีสงฆ์</b><span>ทำบุญตักบาตรเพื่อความเป็นสิริมงคล</span></div></li>
+    <li><time>09:09</time><div><b>แห่ขันหมาก</b><span>ขบวนขันหมากและพิธีกั้นประตูเงินประตูทอง</span></div></li>
+    <li><time>10:19</time><div><b>พิธีหลั่งน้ำพระพุทธมนต์</b><span>รดน้ำสังข์อวยพรคู่บ่าวสาว</span></div></li>
+    <li><time>11:30</time><div><b>รับประทานอาหารกลางวัน</b><span>ร่วมฉลองและถ่ายภาพกับบ่าวสาว</span></div></li>
+    <li><time>14:00</time><div><b>ปิดงาน</b><span>ขอบคุณทุกท่านที่มาร่วมแสดงความยินดี</span></div></li>
+  </ol>
+</div></section>
+
+<section class="band" id="venue"><div class="wrap">
+  <h2>สถานที่จัดงาน</h2>
+  <div class="venue">
+    <strong id="venueName">สุโขทัย เทรเชอร์ รีสอร์ต แอนด์ สปา</strong>
+    <span id="venueAddr">18/2 หมู่ 4 ถนนจรดวิถีถ่อง ตำบลบ้านกล้วย อำเภอเมืองสุโขทัย จังหวัดสุโขทัย 64000</span>
+    <span>โทรโรงแรม <a href="tel:055611555" class="tel">055 611 555</a></span>
+    <div class="map"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3815.1891384231485!2d99.7491005!3d17.0143902!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x30de57c33ecd77e9%3A0x9f73f94373cac0d7!2sSukhothai%20Treasure%20Resort%20and%20Spa!5e0!3m2!1sen!2sth!4v1796720632868!5m2!1sen!2sth" title="แผนที่ สุโขทัย เทรเชอร์ รีสอร์ต แอนด์ สปา" allowfullscreen loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+    <div class="row">
+      <a class="btn rose" id="mapLink" href="https://maps.app.goo.gl/rwXYN9QnNj1wWeLHA" target="_blank" rel="noopener">นำทางด้วย Google Maps</a>
+      <a class="btn ghost" href="https://sukhothaitreasure.com/th-th/" target="_blank" rel="noopener">เว็บไซต์โรงแรม</a>
+      <button class="btn ghost" type="button" id="copyAddr">คัดลอกที่อยู่</button>
+    </div>
+    <div class="perk"><b>ส่วนลดห้องพักพิเศษสำหรับแขกงานแต่ง</b><span>เมื่อจองห้องพักกับโรงแรม แจ้งว่ามาพักเพื่อร่วมงานแต่งงานของเบนซ์และมายด์</span></div>
+  </div>
+</div></section>
+
+<section class="band center" id="dress" style="background:var(--card)"><div class="wrap">
+  <h2>การแต่งกาย</h2>
+  <p id="dressTheme"></p>
+  <div class="looks" id="looks"></div>
+  <p id="dressNote" style="color:var(--mute);font-size:15px"></p>
+</div></section>
+
+<section class="band" id="photos"><div class="wrap">
+  <h2>ภาพของเรา</h2>
+  <div class="gal" id="gal" tabindex="0" aria-label="แกลเลอรีภาพ"></div>
+  <div class="galnav"><button class="btn ghost" type="button" id="prev" aria-label="ภาพก่อนหน้า">‹ ก่อนหน้า</button><button class="btn ghost" type="button" id="next" aria-label="ภาพถัดไป">ถัดไป ›</button></div>
+</div></section>
+
+<section class="band rsvp" id="rsvp"><div class="wrap">
+  <h2>ตอบรับการเข้าร่วมงาน</h2>
+  <p class="center" style="margin-top:-8px">กรุณาตอบรับภายใน <strong id="deadline">14 กุมภาพันธ์ 2570</strong> เพื่อให้เราเตรียมที่นั่งและอาหารได้พอดี</p>
+  <form id="f" novalidate>
+    <label>ชื่อ-นามสกุล <span class="req" aria-hidden="true">*</span><input id="fName" required autocomplete="name"></label>
+    <label>เบอร์โทรศัพท์ (ไม่บังคับ)<input id="fPhone" inputmode="tel" autocomplete="tel"></label>
+    <fieldset><legend>จะมาร่วมงานไหม <span class="req">*</span></legend>
+      <div class="opt"><label><input type="radio" name="att" value="yes" checked> ไปร่วมงานแน่นอน</label><label><input type="radio" name="att" value="no"> ขออภัย ไปไม่ได้</label></div>
+    </fieldset>
+    <div id="yesOnly" style="display:grid;gap:18px">
+      <label>จำนวนผู้มาร่วมงาน (รวมตัวท่าน)<select id="fCount"></select></label>
+      <fieldset><legend>จะพักที่โรงแรมไหม (ได้ส่วนลดพิเศษ)</legend>
+        <div class="opt"><label><input type="radio" name="stay" value="yes"> พักที่โรงแรม</label><label><input type="radio" name="stay" value="no" checked> ไม่พัก</label><label><input type="radio" name="stay" value="maybe"> ยังไม่แน่ใจ</label></div>
+      </fieldset>
+      <label>อาหารที่แพ้ หรือข้อจำกัดด้านอาหาร<input id="fFood" placeholder="เช่น มังสวิรัติ ไม่ทานเนื้อวัว แพ้กุ้ง"></label>
+    </div>
+    <label>ข้อความถึงบ่าวสาว<textarea id="fNote" placeholder="คำอวยพร หรือสิ่งที่อยากบอก"></textarea></label>
+    <input id="fWeb" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+    <button class="btn rose" id="send" type="submit">ส่งคำตอบ</button>
+    <div class="msg hide" id="out" role="status"></div>
+  </form>
+</div></section>
+
+<footer><p class="h" id="footNames">เบนซ์ &amp; มายด์</p><p>ขอบคุณที่มาร่วมเป็นส่วนหนึ่งของวันสำคัญของเรา</p></footer>
+
+<script>
+{
+/* ===== ตั้งค่า: วาง URL ของ Google Apps Script (Web app) ที่นี่ ดูขั้นตอนใน README.md ===== */
+const RSVP_URL="";
+const EVENT_AT=new Date("2027-03-14T06:30:00+07:00"); /* 14 มี.ค. 2570 (ค.ศ. 2027) เวลาไทย */
+const PHOTOS=["ภาพพรีเวดดิ้ง 1","ภาพพรีเวดดิ้ง 2","ภาพพรีเวดดิ้ง 3","ภาพพรีเวดดิ้ง 4","ภาพพรีเวดดิ้ง 5"];
+const STAY={yes:"พักที่โรงแรม",no:"ไม่พัก",maybe:"ยังไม่แน่ใจ"};
+/* ===== ธีมการแต่งกาย: แก้ตรงนี้เมื่อตัดสินใจแล้ว
+   ready:false = ยังเป็นตัวอย่าง (จะขึ้นป้ายว่ารอประกาศ) · colors:[] = ซ่อนจานสี แสดงแค่ข้อความรอประกาศ ===== */
+const DRESS={ready:false,theme:"โทนพาสเทล สุภาพ",
+  colors:[{name:"ชมพูอ่อน",hex:"#f6c9d2"},{name:"ครีมทอง",hex:"#f3dca6"},{name:"เขียวมิ้นต์",hex:"#cfe3d6"},{name:"ฟ้าอ่อน",hex:"#cfdcf2"},{name:"ลาเวนเดอร์",hex:"#e2d4ef"}],
+  note:"ขอเลี่ยงชุดสีขาวล้วนและดำล้วน งานจัดช่วงกลางวัน แนะนำผ้าที่ใส่สบาย"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* garland */
+const g=$("garland");let s="<defs><radialGradient id='jb' cx='35%' cy='30%'><stop offset='0' stop-color='#fff'/><stop offset='.7' stop-color='#fbf6e6'/><stop offset='1' stop-color='#d9ceb0'/></radialGradient><radialGradient id='rb' cx='35%' cy='30%'><stop offset='0' stop-color='#ff8fa6'/><stop offset='1' stop-color='#b3123d'/></radialGradient><radialGradient id='mg' cx='40%' cy='35%'><stop offset='0' stop-color='#ffd36a'/><stop offset='1' stop-color='#d67b00'/></radialGradient></defs>";
+const N=64;
+for(let i=0;i<=N;i++){const t=i/N,x=20+t*960,y=18+4*150*t*(1-t);
+  const rose=i%8===4,ang=Math.atan2(600*(1-2*t),960)*180/Math.PI;
+  s+=rose?`<circle cx="${x}" cy="${y+2}" r="11" fill="rgba(0,0,0,.22)"/><circle cx="${x}" cy="${y}" r="10" fill="url(#rb)"/>`
+  :`<g transform="translate(${x} ${y}) rotate(${ang+90})"><ellipse cx="1.5" cy="2" rx="6" ry="9" fill="rgba(0,0,0,.18)"/><ellipse rx="6" ry="9" fill="url(#jb)"/><ellipse rx="6" ry="9" transform="rotate(60)" fill="url(#jb)" opacity=".9"/></g>`}
+const cx=500,cy=18+150;
+for(let k=1;k<=4;k++)s+=`<circle cx="${cx}" cy="${cy+k*14}" r="${k===4?9:7}" fill="${k%2?'url(#jb)':'url(#rb)'}"/>`;
+s+=`<circle cx="${cx}" cy="${cy+76}" r="15" fill="url(#mg)"/>`;
+for(let k=-3;k<=3;k++)s+=`<path d="M${cx+k*3} ${cy+88} q${k*2} 14 ${k*4} 26" stroke="#e9a019" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+g.innerHTML=s;
+
+/* countdown */
+const pad=n=>String(n).padStart(2,"0");
+const tick=()=>{let d=Math.max(0,EVENT_AT-Date.now())/1000;$("cd").textContent=Math.floor(d/86400);$("ch").textContent=pad(Math.floor(d%86400/3600));$("cm").textContent=pad(Math.floor(d%3600/60));$("cs").textContent=pad(Math.floor(d%60))};
+tick();setInterval(tick,1000);
+
+/* dress */
+const outfit=(c,i)=>i%2?`<svg viewBox="0 0 80 120" aria-hidden="true"><path d="M22 18l12-8h12l12 8 10 22-12 6-4-10v74H28V36l-4 10-12-6z" fill="${c}"/><path d="M34 10l6 12 6-12" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/><path d="M28 36v74h24V36" fill="rgba(0,0,0,.06)"/></svg>`
+  :`<svg viewBox="0 0 80 120" aria-hidden="true"><path d="M30 8h20l-2 22 26 82H6l26-82z" fill="${c}"/><path d="M32 30h16" stroke="rgba(0,0,0,.18)" stroke-width="3"/><path d="M40 30l-6 82h12z" fill="rgba(255,255,255,.25)"/></svg>`;
+$("dressTheme").textContent=DRESS.ready?"ขอเชิญแต่งกาย"+DRESS.theme:"ธีมการแต่งกายจะแจ้งให้ทราบเร็ว ๆ นี้";
+if(DRESS.colors.length){$("looks").innerHTML=(DRESS.ready?"":'<p class="sample" style="flex-basis:100%">ตัวอย่างหน้าตา ยังไม่ใช่ธีมจริง</p>')+DRESS.colors.map((c,i)=>`<figure>${outfit(/^#[0-9a-f]{3,8}$/i.test(c.hex)?c.hex:"#ccc",i)}<figcaption>${esc(c.name)}</figcaption></figure>`).join("")}
+$("dressNote").textContent=DRESS.ready?DRESS.note:"";
+
+/* gallery */
+const ic='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M3 18l6-5 4 3 3-2 5 4"/></svg>';
+$("gal").innerHTML=PHOTOS.map(p=>`<figure>${ic}<figcaption>${esc(p)}<br>รอรูปจริง</figcaption></figure>`).join("");
+const step=dir=>{const gl=$("gal");gl.scrollBy({left:dir*gl.firstElementChild.offsetWidth+dir*14,behavior:"smooth"})};
+$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+$("gal").addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1)});
+
+/* copy helpers */
+const copy=async(text,btn,label)=>{try{await navigator.clipboard.writeText(text);btn.textContent="คัดลอกแล้ว"}catch{btn.textContent="คัดลอกไม่ได้"}setTimeout(()=>btn.textContent=label,1800)};
+$("copyAddr").onclick=e=>copy($("venueName").textContent+" "+$("venueAddr").textContent,e.currentTarget,"คัดลอกที่อยู่");
+
+/* form */
+$("fCount").innerHTML=Array.from({length:10},(_,i)=>`<option value="${i+1}">${i+1} คน</option>`).join("");
+const syncAtt=()=>{$("yesOnly").style.display=document.querySelector("[name=att]:checked").value==="yes"?"grid":"none"};
+document.querySelectorAll("[name=att]").forEach(r=>r.onchange=syncAtt);
+const DRAFT="wedding-rsvp-draft";
+const read=()=>({name:$("fName").value.trim(),phone:$("fPhone").value.trim(),attending:document.querySelector("[name=att]:checked").value==="yes",
+  count:+$("fCount").value,stay:document.querySelector("[name=stay]:checked").value,food:$("fFood").value.trim(),note:$("fNote").value.trim()});
+const fill=v=>{$("fName").value=v.name||"";$("fPhone").value=v.phone||"";document.querySelector(`[name=att][value=${v.attending===false?"no":"yes"}]`).checked=true;
+  $("fCount").value=String(v.count||1);document.querySelector(`[name=stay][value=${STAY[v.stay]?v.stay:"no"}]`).checked=true;$("fFood").value=v.food||"";$("fNote").value=v.note||"";syncAtt()};
+try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d)fill(d)}catch{}
+$("f").addEventListener("input",()=>{try{localStorage.setItem(DRAFT,JSON.stringify(read()))}catch{}});
+const out=(html,ok)=>{const o=$("out");o.innerHTML=html;o.className="msg"+(ok?" ok":"")};
+const summary=v=>`ตอบรับงานแต่ง: ${v.name}\n${v.attending?`มาร่วมงาน ${v.count} คน (${STAY[v.stay]})`:"ไม่สะดวกมาร่วมงาน"}${v.food?`\nอาหาร: ${v.food}`:""}${v.phone?`\nโทร: ${v.phone}`:""}${v.note?`\nข้อความ: ${v.note}`:""}`;
+
+const DONE="wedding-rsvp-sent";
+const fallback=v=>{out(`<p style="margin:0 0 6px">ส่งคำตอบไม่สำเร็จ กรุณาลองใหม่อีกครั้ง หรือคัดลอกข้อความนี้ส่งให้บ่าวสาวทาง LINE</p><pre>${esc(summary(v))}</pre><button class="btn ghost" type="button" id="cpy">คัดลอกข้อความ</button>`,false);
+  $("cpy").onclick=e=>copy(summary(v),e.currentTarget,"คัดลอกข้อความ")};
+try{const d=JSON.parse(localStorage.getItem(DONE)||"null");if(d){fill(d);out(`คุณเคยส่งคำตอบในนาม ${esc(d.name)} แล้ว ถ้าต้องการแก้ไข แก้แล้วกดส่งใหม่ได้เลย (เราจะใช้คำตอบล่าสุด)`,true)}}catch{}
+
+$("f").addEventListener("submit",async e=>{e.preventDefault();const v=read();
+  if(!v.name){out("กรุณากรอกชื่อ-นามสกุล");$("fName").focus();return}
+  if($("fWeb").value)return;
+  if(!RSVP_URL){fallback(v);return}
+  const b=$("send");b.disabled=true;b.textContent="กำลังส่ง…";
+  try{let gid="";try{gid=localStorage.getItem("wedding-guest-id")||"";if(!gid){gid=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("wedding-guest-id",gid)}}catch{}
+    const r=await fetch(RSVP_URL,{method:"POST",body:JSON.stringify({...v,count:v.attending?v.count:0,guestId:gid})});
+    const j=await r.json().catch(()=>({ok:r.ok}));
+    if(!j.ok)throw new Error("rejected");
+    out(`<strong>ขอบคุณ ได้รับคำตอบของ ${esc(v.name)} แล้ว</strong><br>${v.attending?`เราจะเตรียมที่ไว้ ${v.count} ท่าน แล้วพบกันในงาน`:"เสียดายที่ไม่ได้เจอกัน ขอบคุณสำหรับคำอวยพร"}`,true);
+    try{localStorage.setItem(DONE,JSON.stringify(v));localStorage.removeItem(DRAFT)}catch{}
+  }catch(err){fallback(v)}
+  b.disabled=false;b.textContent="ส่งคำตอบ"});
+}
+</script>
+</body>
+</html>
